@@ -1,0 +1,97 @@
+<!-- FILE: platform/iOS Info.plist snippet -->
+<!-- CHANGED: Added iOS permissions for microphone, Bluetooth, and background processing for Vibro2 (2025-09-11) -->
+
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Existing keys... -->
+    
+    <!-- Microphone Permission -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Vibro2 needs access to the microphone to detect your voice and provide notifications when someone calls your name.</string>
+    
+    <!-- Bluetooth Permissions -->
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Vibro2 uses Bluetooth to connect to ESP32 devices for sending vibration and LED alerts when your voice is detected.</string>
+    
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Vibro2 connects to ESP32 devices via Bluetooth to send notification alerts.</string>
+    
+    <!-- Background Processing -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>audio</string>
+        <string>background-processing</string>
+        <string>bluetooth-central</string>
+    </array>
+    
+    <!-- Audio Session Category -->
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>bluetooth-le</string>
+        <string>microphone</string>
+    </array>
+    
+    <!-- Background App Refresh -->
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array>
+        <string>com.yourcompany.vibro2.voice-detection</string>
+    </array>
+    
+    <!-- Location Permission (required for Bluetooth scanning) -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Vibro2 needs location access to scan for nearby Bluetooth devices (ESP32 controllers).</string>
+    
+    <!-- App Transport Security -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+    
+    <!-- Supported Interface Orientations -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    </array>
+    
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    
+    <!-- App Category -->
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    
+    <!-- Minimum iOS Version -->
+    <key>MinimumOSVersion</key>
+    <string>12.0</string>
+    
+    <!-- Privacy Manifest (iOS 17+) -->
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryBluetoothPeripheral</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>35F9.1</string>
+            </array>
+        </dict>
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryMicrophone</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <string>C617.1</string>
+            </array>
+        </dict>
+    </array>
+    
+</dict>
+</plist>
